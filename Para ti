@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te amo mi Daly</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: #b3e5fc; /* celeste */
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      color: #ff4d6d;
+      font-size: 22px;
+      max-width: 90%;
+      line-height: 1.5em;
+    }
+
+    /* corazones flotantes */
+    .corazon {
+      position: absolute;
+      font-size: 24px;
+      animation: flotar 6s linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes flotar {
+      from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* flores flotando */
+    .flor {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.8;
+      animation: flotarFlores 10s linear infinite;
+    }
+
+    @keyframes flotarFlores {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Frase principal con efecto de escritura -->
+  <h1 id="frase"></h1>
+
+  <script>
+    const texto = "Mi amor, no hay nada que desee más que pasar cada día de mi vida contigo, despertar a tu lado, compartir mis sueños y mis risas, y construir un futuro donde siempre seamos tú y yo, porque contigo encontré el amor verdadero y mi para siempre mi Daly 💖";
+    let i = 0;
+    const velocidad = 50; // velocidad de escritura (ms)
+
+    function escribir() {
+      if (i < texto.length) {
+        document.getElementById("frase").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, velocidad);
+      }
+    }
+
+    escribir();
+
+    // Crear flores flotantes
+    const flores = ["🌸", "💠", "🌼", "❀"];
+    for (let i = 0; i < 20; i++) {
+      let flor = document.createElement("div");
+      flor.className = "flor";
+      flor.innerText = flores[Math.floor(Math.random() * flores.length)];
+      flor.style.left = Math.random() * 100 + "vw";
+      flor.style.animationDuration = 8 + Math.random() * 6 + "s";
+      document.body.appendChild(flor);
+    }
+
+    // Función para crear corazones
+    function crearCorazon(x = null) {
+      const corazones = ["💖", "❤️", "💕", "💞", "💓"];
+      let corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.innerText = corazones[Math.floor(Math.random() * corazones.length)];
+      corazon.style.left = (x !== null ? x : Math.random() * 100) + "vw";
+      corazon.style.fontSize = 20 + Math.random() * 20 + "px";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 6000); // limpiar después de animación
+    }
+
+    // Corazones automáticos
+    setInterval(() => {
+      crearCorazon();
+    }, 800);
+
+    // Al tocar/click en pantalla salen más corazones
+    document.body.addEventListener("click", (e) => {
+      for (let i = 0; i < 5; i++) {
+        crearCorazon((e.clientX / window.innerWidth) * 100);
+      }
+    });
+  </script>
+</body>
+</html>
